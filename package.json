@@ -2,6 +2,7 @@
   "name": "clientflow",
   "private": true,
   "version": "0.1.0",
+  "license": "MIT",
   "description": "Client operations for photographers and small studios: enquiry, quote, booking, invoice, payment.",
   "workspaces": [
     "packages/*",

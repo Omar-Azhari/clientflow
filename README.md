@@ -89,3 +89,7 @@ The integration tests start the real Nest application against PostgreSQL and cov
 - Tax handling is a single rate per studio, inclusive or exclusive. It is not a tax compliance tool.
 - No subscription billing, password reset email or two-factor sign-in.
 - The Docker setup has not been built yet; see the note in the operations guide.
+
+## License
+
+[MIT](LICENSE)
