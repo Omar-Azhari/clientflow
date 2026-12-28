@@ -1,0 +1,77 @@
+# Full local stack: PostgreSQL, a one-shot migrate/seed step, API, worker, web and Mailpit.
+#
+#   docker compose up --build
+#
+# Web: http://localhost:3000   Mailpit inbox: http://localhost:8025
+# Sign in with owner@northline.example / clientflow-demo (demo seed).
+
+x-api-env: &api-env
+  NODE_ENV: production
+  DATABASE_URL: postgres://clientflow:clientflow@db:5432/clientflow
+  APP_URL: http://localhost:3000
+  API_INTERNAL_URL: http://api:4000
+  DEMO_MODE: 'true'
+  COOKIE_SECURE: 'false'
+  ENABLE_API_DOCS: 'true'
+  EMAIL_PROVIDER: smtp
+  SMTP_URL: smtp://mailpit:1025
+  PAYMENT_PROVIDER: simulator
+  SIMULATOR_WEBHOOK_SECRET: whsec_compose_local_only
+  RUN_WORKER_INLINE: 'false'
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: clientflow
+      POSTGRES_PASSWORD: clientflow
+      POSTGRES_DB: clientflow
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U clientflow -d clientflow']
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  migrate:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    environment: *api-env
+    # Applies pending migrations, then loads the demo seed if the database has no studios yet.
+    command: ['sh', '-c', 'node dist/cli/migrate.js && node dist/cli/seed.js']
+    depends_on:
+      db: { condition: service_healthy }
+    restart: 'no'
+
+  api:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    environment: *api-env
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    ports: ['4000:4000']
+
+  worker:
+    build: { context: ., dockerfile: apps/api/Dockerfile }
+    environment: *api-env
+    command: ['node', 'dist/worker.js']
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    healthcheck:
+      disable: true
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        API_INTERNAL_URL: http://api:4000
+    depends_on:
+      api: { condition: service_healthy }
+    ports: ['3000:3000']
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ['8025:8025']
+
+volumes:
+  pgdata:
