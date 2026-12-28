@@ -1,0 +1,10 @@
+node_modules
+dist
+.next
+.data
+coverage
+playwright-report
+test-results
+apps/api/drizzle
+package-lock.json
+docs/openapi.json

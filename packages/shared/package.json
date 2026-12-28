@@ -1,0 +1,21 @@
+{
+  "name": "@clientflow/shared",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pure domain logic shared by the ClientFlow API and web app: money, quote math, state machines, templates, CSV.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "5.9.3",
+    "vitest": "4.1.12"
+  }
+}

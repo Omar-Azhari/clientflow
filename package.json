@@ -1,0 +1,41 @@
+{
+  "name": "clientflow",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Client operations for photographers and small studios: enquiry, quote, booking, invoice, payment.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @clientflow/shared",
+    "build": "npm run build:shared && npm run build -w @clientflow/api && npm run build -w @clientflow/web",
+    "db:start": "node scripts/dev-db.mjs",
+    "db:migrate": "npm run db:migrate -w @clientflow/api",
+    "db:seed": "npm run db:seed -w @clientflow/api",
+    "db:reset": "npm run db:reset -w @clientflow/api",
+    "dev": "npm run build:shared && node scripts/dev.mjs",
+    "typecheck": "npm run build:shared && npm run typecheck --workspaces --if-present",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "npm run build:shared && npm run test -w @clientflow/shared && npm run test -w @clientflow/api",
+    "e2e": "playwright test",
+    "audit:deps": "npm audit --omit=dev --audit-level=high"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@playwright/test": "1.66.1",
+    "concurrently": "10.1.0",
+    "embedded-postgres": "17.12.0-beta.19",
+    "eslint": "9.39.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "pg": "8.23.1",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0"
+  }
+}
