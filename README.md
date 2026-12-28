@@ -1,5 +1,7 @@
 # ClientFlow
 
+[![CI](https://github.com/Omar-Azhari/clientflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Omar-Azhari/clientflow/actions/workflows/ci.yml)
+
 Client operations for photographers and small studios. One workflow, end to end: an enquiry comes in, becomes a quote, the client accepts it in a portal, it turns into a booking with deposit and balance invoices, the client pays, and the project is closed out with reports that reconcile.
 
 ![Today screen](docs/screenshots/1280x800/today.png)
